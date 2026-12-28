@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Aikya">
+  <defs>
+    <linearGradient id="akf-ribbon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C96878" />
+      <stop offset="50%" stop-color="#8C7E77" />
+      <stop offset="100%" stop-color="#354C3E" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#FAF7F2" />
+  <circle cx="20.5" cy="18.5" r="5" fill="#DC8391" />
+  <circle cx="43.5" cy="18.5" r="5" fill="#46604E" />
+  <path
+    d="M 32 27.5 C 32 27.5 27.8 24.5 27.8 21.8 C 27.8 20.1 29.1 19 30.5 19 C 31.3 19 31.8 19.5 32 20.1 C 32.2 19.5 32.7 19 33.5 19 C 34.9 19 36.2 20.1 36.2 21.8 C 36.2 24.5 32 27.5 32 27.5 Z"
+    fill="#E8919E"
+  />
+  <path
+    d="M 32 39.5 C 27 30 10.5 27 10.5 39.5 C 10.5 52 27 49 32 39.5 C 37 30 53.5 27 53.5 39.5 C 53.5 52 37 49 32 39.5 Z"
+    fill="none"
+    stroke="url(#akf-ribbon)"
+    stroke-width="6.5"
+    stroke-linejoin="round"
+  />
+</svg>

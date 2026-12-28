@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Aikya brand symbol">
+  <defs>
+    <linearGradient id="akd-sym-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5BDC6" />
+      <stop offset="100%" stop-color="#DE8A97" />
+    </linearGradient>
+    <linearGradient id="akd-sym-r" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C0D2B8" />
+      <stop offset="100%" stop-color="#8FA887" />
+    </linearGradient>
+    <linearGradient id="akd-sym-rib" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DF8B98" />
+      <stop offset="35%" stop-color="#EBC5CA" />
+      <stop offset="62%" stop-color="#B5C4AE" />
+      <stop offset="100%" stop-color="#8FA887" />
+    </linearGradient>
+    <linearGradient id="akd-sym-orb" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F2B4BE" />
+      <stop offset="50%" stop-color="#DFE5D9" />
+      <stop offset="100%" stop-color="#A3B899" />
+    </linearGradient>
+  </defs>
+
+  <path d="M 190 66 C 218 58 228 66 218 82" fill="none" stroke="#A3B899" stroke-width="3.2" stroke-linecap="round" opacity="0.9" />
+  <path d="M 50 130 C 20 132 16 116 34 102" fill="none" stroke="#F2B4BE" stroke-width="3.2" stroke-linecap="round" opacity="0.9" />
+  <circle cx="76" cy="40" r="15.5" fill="url(#akd-sym-l)" />
+  <circle cx="164" cy="40" r="15.5" fill="url(#akd-sym-r)" />
+  <path d="M 120 71.5 C 120 71.5 107.5 63.2 107.5 54.8 C 107.5 50.2 111 47 115 47 C 117.5 47 119.3 48.4 120 50.1 C 120.7 48.4 122.5 47 125 47 C 129 47 132.5 50.2 132.5 54.8 C 132.5 63.2 120 71.5 120 71.5 Z" fill="#F0A5B0" />
+  <path d="M 120 100 C 104 71 49 62 49 100 C 49 138 104 129 120 100 C 136 71 191 62 191 100 C 191 138 136 129 120 100 Z" fill="none" stroke="url(#akd-sym-rib)" stroke-width="19" stroke-linejoin="round" />
+  <path d="M 73 92.2 Q 73 89.8 75.2 91.1 L 87.2 98.1 Q 89.2 99.3 87.2 100.5 L 75.2 107.5 Q 73 108.8 73 106.4 Z" fill="#F2B4BE" />
+  <g fill="#DFE5D9" transform="translate(0, 1)">
+    <rect x="150" y="92.5" width="16" height="12" rx="3" />
+    <path d="M 167 96.3 L 172.6 93 Q 174 92.2 174 93.8 L 174 103.2 Q 174 104.8 172.6 104 L 167 100.7 Z" />
+  </g>
+  <path d="M 28 128 C 68 142 152 130 218 82 C 166 124 80 140 28 128 Z" fill="url(#akd-sym-orb)" />
+  <path d="M 22 76 Q 23.2 84.8 32 86 Q 23.2 87.2 22 96 Q 20.8 87.2 12 86 Q 20.8 84.8 22 76 Z" fill="#F2B4BE" />
+  <path d="M 207 20 Q 208.3 29.7 218 31 Q 208.3 32.3 207 42 Q 205.7 32.3 196 31 Q 205.7 29.7 207 20 Z" fill="#B5C4AE" />
+</svg>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aikya — Flash &amp; Beep A/V Sync Calibration Fixture</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        background: #202d26;
+        color: #f5ebdd;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        gap: 16px;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      canvas {
+        width: min(92vw, 760px);
+        aspect-ratio: 16 / 9;
+        border-radius: 18px;
+        border: 1px solid #3d5245;
+        background: #17211c;
+      }
+      .controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #a3b899;
+        color: #202d26;
+      }
+      button.stop {
+        background: #ebc5ca;
+        color: #202d26;
+      }
+      p {
+        max-width: 760px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #dfe5d9;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage" width="1280" height="720"></canvas>
+    <div class="controls">
+      <button id="startBtn" type="button">Start Calibration (1 Hz Flash + Beep)</button>
+      <button id="stopBtn" class="stop" type="button" disabled>Stop</button>
+    </div>
+    <p>
+      <strong>Manual A/V Sync Calibration Fixture:</strong> Every second, the canvas flashes Cream/Terracotta at the
+      exact same <code>AudioContext.currentTime</code> instant as a 1 kHz 50 ms beep. Share this tab with
+      <em>Share tab audio</em> enabled and record host + remote side by side to measure real A/V offset, end-to-end
+      latency, and motion freezes. <code>getStats()</code> alone cannot measure A/V offset.
+    </p>
+    <script>
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const startBtn = document.getElementById('startBtn');
+      const stopBtn = document.getElementById('stopBtn');
+
+      let audioCtx = null;
+      let rafId = null;
+      let running = false;
+      let startAudioTime = 0;
+      let lastBeat = -1;
+
+      function triggerBeep(atTime) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 1000;
+        gain.gain.setValueAtTime(0.0001, atTime);
+        gain.gain.exponentialRampToValueAtTime(0.28, atTime + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, atTime + 0.055);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(atTime);
+        osc.stop(atTime + 0.06);
+      }
+
+      function draw(nowAudioTime) {
+        const elapsed = running ? Math.max(0, nowAudioTime - startAudioTime) : 0;
+        const beat = Math.floor(elapsed);
+        const phase = elapsed - beat;
+        const isFlash = running && phase < 0.085;
+
+        if (running && beat > lastBeat) {
+          lastBeat = beat;
+          triggerBeep(nowAudioTime);
+        }
+
+        ctx.fillStyle = isFlash ? '#F5EBDD' : '#17211C';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Moving horizontal bar to expose frame drops, judder, and freezes
+        const barX = 120 + (canvas.width - 240) * (0.5 + 0.5 * Math.sin(elapsed * Math.PI * 2));
+        ctx.fillStyle = isFlash ? '#C47C60' : '#A3B899';
+        ctx.fillRect(barX - 18, 430, 36, 120);
+        ctx.strokeStyle = isFlash ? '#34483C' : '#3D5245';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(102, 430, canvas.width - 204, 120);
+
+        // Center beat marker
+        ctx.fillStyle = isFlash ? '#202D26' : '#F5EBDD';
+        ctx.font = 'bold 48px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(running ? `BEAT #${beat}` : 'READY', canvas.width / 2, 200);
+
+        ctx.font = 'bold 64px ui-monospace, monospace';
+        ctx.fillStyle = isFlash ? '#C47C60' : '#EBC5CA';
+        ctx.fillText(`${elapsed.toFixed(3)} s`, canvas.width / 2, 290);
+
+        ctx.font = '24px system-ui, sans-serif';
+        ctx.fillStyle = isFlash ? '#34483C' : '#DFE5D9';
+        ctx.fillText(isFlash ? 'FLASH + BEEP' : new Date().toISOString().slice(11, 23) + ' UTC', canvas.width / 2, 355);
+
+        if (running) {
+          rafId = requestAnimationFrame(() => draw(audioCtx.currentTime));
+        }
+      }
+
+      startBtn.addEventListener('click', () => {
+        if (running) return;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        startAudioTime = audioCtx.currentTime + 0.05;
+        lastBeat = -1;
+        running = true;
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        draw(audioCtx.currentTime);
+      });
+
+      stopBtn.addEventListener('click', () => {
+        running = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (audioCtx) {
+          audioCtx.close().catch(() => {});
+          audioCtx = null;
+        }
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        draw(0);
+      });
+
+      draw(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 120" width="380" height="120" role="img" aria-label="Aikya">
+  <defs>
+    <linearGradient id="akh-head-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDA2AD" />
+      <stop offset="100%" stop-color="#C86A79" />
+    </linearGradient>
+    <linearGradient id="akh-head-r" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#769072" />
+      <stop offset="100%" stop-color="#354C3E" />
+    </linearGradient>
+    <linearGradient id="akh-ribbon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C96878" />
+      <stop offset="50%" stop-color="#8C7E77" />
+      <stop offset="100%" stop-color="#344B3C" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(8, 12) scale(0.62)">
+    <circle cx="76" cy="40" r="15.5" fill="url(#akh-head-l)" />
+    <circle cx="164" cy="40" r="15.5" fill="url(#akh-head-r)" />
+    <path d="M 120 71.5 C 120 71.5 107.5 63.2 107.5 54.8 C 107.5 50.2 111 47 115 47 C 117.5 47 119.3 48.4 120 50.1 C 120.7 48.4 122.5 47 125 47 C 129 47 132.5 50.2 132.5 54.8 C 132.5 63.2 120 71.5 120 71.5 Z" fill="#E8919E" />
+    <path d="M 120 100 C 104 71 49 62 49 100 C 49 138 104 129 120 100 C 136 71 191 62 191 100 C 191 138 136 129 120 100 Z" fill="none" stroke="url(#akh-ribbon)" stroke-width="19" stroke-linejoin="round" />
+    <path d="M 73 92.2 Q 73 89.8 75.2 91.1 L 87.2 98.1 Q 89.2 99.3 87.2 100.5 L 75.2 107.5 Q 73 108.8 73 106.4 Z" fill="#CE6D7C" />
+    <g fill="#364E3F" transform="translate(0, 1)">
+      <rect x="150" y="92.5" width="16" height="12" rx="3" />
+      <path d="M 167 96.3 L 172.6 93 Q 174 92.2 174 93.8 L 174 103.2 Q 174 104.8 172.6 104 L 167 100.7 Z" />
+    </g>
+  </g>
+
+  <text x="172" y="76" font-family="'Fraunces', Georgia, serif" font-size="60" font-weight="500" letter-spacing="-1.2" fill="#34483C">A&#x0131;kya</text>
+  <path d="M 225.5 46.5 C 225.5 46.5 220 42.8 220 39 C 220 37 221.6 35.6 223.3 35.6 C 224.4 35.6 225.2 36.2 225.5 37 C 225.8 36.2 226.6 35.6 227.7 35.6 C 229.4 35.6 231 37 231 39 C 231 42.8 225.5 46.5 225.5 46.5 Z" fill="#E8919E" />
+  <path d="M 350 40 Q 351.2 49.6 360 51 Q 351.2 52.4 350 62 Q 348.8 52.4 340 51 Q 348.8 49.6 350 40 Z" fill="#34483C" />
+</svg>

@@ -1,0 +1,117 @@
+{
+  "skills": {
+    "accessibility": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "c668809f5df57feb87cc06f1bc37fb340d1d92e26bacb6edbeab9258d22e76a5",
+      "skillPath": "skills/accessibility/SKILL.md",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github"
+    },
+    "diagnosing-bugs": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513",
+      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "frontend-ui-engineering": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "ed0577a6473f4c90b809115925b34402658d320a4da3e47a7614fbe6733a1a82",
+      "skillPath": "skills/frontend-ui-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "interface-review": {
+      "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
+      "computedHash": "8b12f35c5ba192e321f6857beb795848597be821457b763d535bf8d6198e7460",
+      "skillPath": "skills/interface-review/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "livestream-engineer": {
+      "commit": "32c3241e48f9fe2c3de611ad9168503ea41f28fd",
+      "computedHash": "fdc47862478267fd21b1fec2615b6926f6a942553f0ea23dec8865d7d565887c",
+      "skillPath": "skills/livestream-engineer/SKILL.md",
+      "source": "daffy0208/ai-dev-standards",
+      "sourceType": "github"
+    },
+    "memory-leak-debugging": {
+      "commit": "a14ac44b81cbfbdd98be13913bcfa86859a15a2c",
+      "computedHash": "9de492427bd28a4fe20ef559a3758073ab92726e82d5226541497a1f95f3e707",
+      "skillPath": "skills/memory-leak-debugging/SKILL.md",
+      "source": "chromedevtools/chrome-devtools-mcp",
+      "sourceType": "github"
+    },
+    "nodejs-backend-patterns": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "e478380e9c9d245d0c4caf6574d00934aca71fc62101e571262cdd26f958f4f1",
+      "skillPath": "plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "performance-optimization": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "805ec07fe8c65b5d13cdece88c33174532e3f6a985587c39f321889198d51053",
+      "skillPath": "skills/performance-optimization/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "playwright-best-practices": {
+      "commit": "0b75b5835a87de1fdd202ba965f3bc5a27738fdf",
+      "computedHash": "111e9d3e9d63dea34814120fb6583c0b28ee45371662801d8e8d8bdf4b05dcb0",
+      "skillPath": "playwright-best-practices/SKILL.md",
+      "source": "currents-dev/playwright-best-practices-skill",
+      "sourceType": "github"
+    },
+    "playwright-cli": {
+      "commit": "d699ce8a1bab86b75e25caf3c465b821b1ca24a1",
+      "computedHash": "96f6387ae279535deef88f8cb397c60b5bc4a3902c7f987e1b44920f746cd277",
+      "skillPath": "skills/playwright-cli/SKILL.md",
+      "source": "microsoft/playwright-cli",
+      "sourceType": "github"
+    },
+    "playwright-generate-test": {
+      "commit": "ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b",
+      "computedHash": "eb31a06952f1e0ba2edfe075be31b490b1859f0d47fe1b9930a69225055febbf",
+      "skillPath": "skills/playwright-generate-test/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-audio-api": {
+      "commit": "dcc4c2f81608ccc10d21e920e6552f09aae0b813",
+      "computedHash": "b74795d3349a1a30749d31d65590a2dce1fa2341bc8ae826e723a32198b1e80e",
+      "skillPath": "skills/web-audio-api/SKILL.md",
+      "source": "martinholovsky/claude-skills-generator",
+      "sourceType": "github"
+    },
+    "webrtc": {
+      "commit": "05d18849e807b1ad2cf3cc39f56e132ead90adc6",
+      "computedHash": "00008f409d7b953862eb3f9753b05c670f9d4298744ab72d4b15620b8ce4af6a",
+      "skillPath": "skills/real-time/webrtc/SKILL.md",
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github"
+    },
+    "webrtc-spec": {
+      "commit": "5014c1e8b23fd3e18d49926d9aa147d15a3aa08e",
+      "computedHash": "580d9738869211508265331d5900f368fd590a43a7be37fe0de563e00cf13c46",
+      "skillPath": "skills/webrtc-spec/SKILL.md",
+      "source": "damionrashford/media-os",
+      "sourceType": "github"
+    },
+    "websocket-realtime": {
+      "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+      "computedHash": "64f7f8677fbd9a5406960b33e588295777e94cfe79b9c3fbe3c18af32c89f7e9",
+      "skillPath": "skills/websocket-realtime/SKILL.md",
+      "source": "omer-metin/skills-for-antigravity",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Aikya Design Tokens — Daylight & Moonlight Themes
+   Phase 0 Foundation | Zero runtime dependencies
+   Palette: Blush Pink & Sage Green (Primary), Dusty Rose, Terracotta, Cream
+   Accessibility: Verified WCAG 2.1 contrast notes in docs/branding/DESIGN_SYSTEM.md
+   ========================================================================== */
+
+:root {
+  /* --- Brand Primitives (Immutable Palette) --- */
+  --aikya-sage: #A3B899;
+  --aikya-sage-muted: #748D6D;
+  --aikya-sage-light: #DFE5D9;
+  --aikya-blush: #EBC5CA;
+  --aikya-blush-light: #F4DFE1;
+  --aikya-dusty-rose: #B87985;
+  --aikya-dusty-rose-deep: #8E5460; /* WCAG AA 5.48:1 with Warm Ivory */
+  --aikya-terracotta: #C47C60;
+  --aikya-terracotta-deep: #9B5A42; /* WCAG AA 4.99:1 with Warm Ivory */
+  --aikya-cream: #F5EBDD;
+  --aikya-ivory: #FAF7F2;
+  --aikya-white: #FFFFFF;
+  --aikya-forest: #34483C;
+  --aikya-cocoa: #493A35;
+  --aikya-secondary-text: #657267;
+  /* Darker muted text specifically for small body text on Cream (#F5EBDD) to preserve WCAG AA >= 4.5:1 */
+  --aikya-secondary-text-strong: #4F5B51;
+  --aikya-border: #E9D6CF;
+  --aikya-dark-bg: #202D26;
+  --aikya-dark-surface: #27372E;
+  --aikya-dark-elevated: #2F4237;
+  --aikya-dark-border: #3D5245;
+
+  /* --- Typography --- */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+
+  /* Responsive fluid type scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: clamp(1.65rem, 1.4rem + 1.1vw, 2.25rem);
+  --text-3xl: clamp(2.1rem, 1.65rem + 2vw, 3.25rem);
+  --text-hero: clamp(2.5rem, 1.9rem + 3vw, 4.25rem);
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+  --tracking-tight: -0.025em;
+  --tracking-wide: 0.08em;
+
+  /* --- Organic Spacing & Layout --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* --- Soft Organic Radii --- */
+  --radius-sm: 0.625rem;   /* 10px */
+  --radius-md: 1rem;       /* 16px */
+  --radius-lg: 1.5rem;     /* 24px */
+  --radius-xl: 2rem;       /* 32px */
+  --radius-pill: 9999px;
+
+  /* --- Diffused Organic Elevation --- */
+  --shadow-soft: 0 4px 20px -4px rgba(52, 72, 60, 0.08), 0 1px 4px rgba(52, 72, 60, 0.04);
+  --shadow-medium: 0 12px 36px -8px rgba(52, 72, 60, 0.12), 0 2px 8px rgba(52, 72, 60, 0.05);
+  --shadow-floating: 0 18px 48px -12px rgba(32, 45, 38, 0.18);
+
+  /* --- Lightweight Motion (Never interfere with WebRTC encoding) --- */
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-gentle: 380ms;
+
+  /* --- Focus Ring (Accessible Keyboard Navigation) --- */
+  --focus-ring-width: 2.5px;
+  --focus-ring-offset: 2px;
+}
+
+/* ==========================================================================
+   Daylight Theme (Default)
+   Warm ivory canvas, cream elevated surfaces, sage controls, blush surfaces
+   ========================================================================== */
+:root,
+[data-theme='daylight'] {
+  color-scheme: light;
+
+  --bg-canvas: var(--aikya-ivory);
+  --bg-surface: var(--aikya-white);
+  --bg-surface-warm: var(--aikya-cream);
+  --bg-surface-sage: var(--aikya-sage-light);
+  --bg-surface-blush: var(--aikya-blush-light);
+  --bg-stage: var(--aikya-dark-bg);
+
+  --text-heading: var(--aikya-forest);
+  --text-primary: var(--aikya-forest);
+  --text-secondary: var(--aikya-secondary-text);
+  --text-supporting: var(--aikya-cocoa);
+  --text-muted: var(--aikya-secondary-text);
+  --text-muted-on-cream: var(--aikya-secondary-text-strong);
+  --text-link: var(--aikya-sage-muted);
+  --text-placeholder: var(--aikya-secondary-text);
+  --text-on-sage: var(--aikya-forest);       /* WCAG AA 4.62:1 */
+  --text-on-blush: var(--aikya-forest);      /* WCAG AA 6.25:1 */
+  --text-on-forest: var(--aikya-cream);      /* WCAG AAA 8.33:1 */
+
+  --accent-sage-text: var(--aikya-sage-muted);
+  --accent-rose-text: var(--aikya-dusty-rose-deep);
+  --accent-terracotta-text: var(--aikya-terracotta-deep);
+  --accent-cocoa-text: var(--aikya-cocoa);
+  --text-danger: #A95763;
+  --text-success: var(--aikya-sage-muted);
+
+  --action-primary-bg: var(--aikya-sage);
+  --action-primary-hover: #93AA88;
+  --action-primary-fg: var(--aikya-forest);
+  --action-secondary-bg: var(--aikya-blush);
+  --action-secondary-hover: #E2B5BB;
+  --action-secondary-fg: var(--aikya-forest);
+  --action-danger-bg: #A95763;
+  --action-danger-fg: var(--aikya-white);
+
+  --accent-rose: var(--aikya-dusty-rose);
+  --accent-terracotta: var(--aikya-terracotta);
+
+  --border-subtle: var(--aikya-border);
+  --border-sage: #CDD6C6;
+  --focus-ring-color: var(--aikya-forest);
+}
+
+/* ==========================================================================
+   Moonlight Theme
+   Deep forest earthy backgrounds, muted sage controls, warm cream typography
+   Ideal for late-night calls, gaming sessions, and Aikya Cinema sharing
+   ========================================================================== */
+[data-theme='moonlight'] {
+  color-scheme: dark;
+
+  --bg-canvas: var(--aikya-dark-bg);
+  --bg-surface: var(--aikya-dark-surface);
+  --bg-surface-warm: var(--aikya-dark-elevated);
+  --bg-surface-sage: rgba(163, 184, 153, 0.16);
+  --bg-surface-blush: rgba(235, 197, 202, 0.14);
+  --bg-stage: #17211C;
+
+  --text-heading: #FAF7F2;                   /* WCAG AAA 13.42:1 on canvas */
+  --text-primary: var(--aikya-cream);        /* #F5EBDD — WCAG AAA 12.16:1 on canvas */
+  --text-secondary: #C1CCBF;                 /* WCAG AAA 8.64:1 on canvas */
+  --text-supporting: #C1CCBF;                /* WCAG AAA 8.64:1 on canvas */
+  --text-muted: #B2BDB3;                     /* WCAG AA+ on canvas/surface/elevated/tinted */
+  --text-muted-on-cream: #C1CCBF;            /* High readability on elevated dark cards */
+  --text-link: #B7CDB0;                      /* WCAG AAA 8.45:1 on canvas */
+  --text-placeholder: #A8B5A5;               /* WCAG AA 5.87:1 on input surface */
+  --text-on-sage: var(--aikya-dark-bg);      /* WCAG AA 6.74:1 */
+  --text-on-blush: var(--aikya-dark-bg);     /* WCAG AAA 9.13:1 */
+  --text-on-forest: var(--aikya-cream);
+
+  --accent-sage-text: #B7CDB0;               /* WCAG AAA 8.45:1 on canvas */
+  --accent-rose-text: #F0B6C0;               /* WCAG AAA 8.30:1 on canvas */
+  --accent-terracotta-text: #E8B098;         /* WCAG AAA 7.45:1 on canvas */
+  --accent-cocoa-text: #E5D4C8;              /* WCAG AAA 9.96:1 on canvas */
+  --text-danger: #F2ABB5;                    /* WCAG AAA 7.69:1 on canvas */
+  --text-success: #B7CDB0;                   /* WCAG AAA 8.45:1 on canvas */
+
+  --action-primary-bg: var(--aikya-sage);
+  --action-primary-hover: #B2C4A9;
+  --action-primary-fg: var(--aikya-dark-bg);
+  --action-secondary-bg: rgba(235, 197, 202, 0.22);
+  --action-secondary-hover: rgba(235, 197, 202, 0.3);
+  --action-secondary-fg: var(--aikya-blush);
+  --action-danger-bg: #D98A95;
+  --action-danger-fg: var(--aikya-dark-bg);
+
+  --accent-rose: var(--aikya-blush);
+  --accent-terracotta: #D5947B;
+
+  --border-subtle: var(--aikya-dark-border);
+  --border-sage: #4B6354;
+  --focus-ring-color: var(--aikya-blush);
+
+  --shadow-soft: 0 4px 20px -4px rgba(10, 16, 13, 0.42);
+  --shadow-medium: 0 12px 36px -8px rgba(10, 16, 13, 0.55);
+  --shadow-floating: 0 18px 48px -12px rgba(6, 10, 8, 0.65);
+}
+
+/* Respect reduced-motion system preferences */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-gentle: 0ms;
+  }
+}

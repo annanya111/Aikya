@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--duration-base) var(--ease-organic),
+      color var(--duration-base) var(--ease-organic);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    color: var(--text-heading);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  *:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  select,
+  option {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+}
+
+.aikya-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.aikya-card-warm {
+  background-color: var(--bg-surface-warm);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.aikya-btn-primary {
+  background-color: var(--action-primary-bg);
+  color: var(--action-primary-fg);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  transition: background-color var(--duration-fast) var(--ease-organic),
+    transform var(--duration-fast) var(--ease-organic);
+}
+
+.aikya-btn-primary:hover:not(:disabled) {
+  background-color: var(--action-primary-hover);
+  transform: translateY(-1px);
+}
+
+.aikya-btn-secondary {
+  background-color: var(--action-secondary-bg);
+  color: var(--action-secondary-fg);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  transition: background-color var(--duration-fast) var(--ease-organic);
+}
+
+.aikya-btn-secondary:hover:not(:disabled) {
+  background-color: var(--action-secondary-hover);
+}
+
+.aikya-btn-ghost {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  transition: background-color var(--duration-fast) var(--ease-organic);
+}
+
+.aikya-btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-surface-sage);
+}
+
+.aikya-btn-danger {
+  background-color: var(--action-danger-bg);
+  color: var(--action-danger-fg);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  transition: opacity var(--duration-fast) var(--ease-organic);
+}
+
+.aikya-btn-danger:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.aikya-input {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--ease-organic);
+}
+
+.aikya-input::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-placeholder);
+  opacity: 1;
+}
+
+.aikya-input:focus {
+  border-color: var(--accent-sage-text);
+}
+
+.aikya-btn-primary:disabled,
+.aikya-btn-secondary:disabled,
+.aikya-btn-ghost:disabled,
+.aikya-btn-danger:disabled {
+  cursor: not-allowed;
+}
+
+.mirror-video {
+  transform: scaleX(-1);
+}
+
+/* Restrained page & drawer micro-interactions (respect prefers-reduced-motion) */
+@keyframes aikya-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aikya-enter {
+  animation: aikya-fade-up var(--duration-base) var(--ease-organic) both;
+}
+
+.aikya-safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0ms !important;
+  transition-duration: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aikya-enter {
+    animation: none;
+  }
+}
